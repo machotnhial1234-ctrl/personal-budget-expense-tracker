@@ -1,59 +1,227 @@
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Budget Tracker</title>
-    <link rel="stylesheet" href="style.css">
-</head><section class="expense-section">
-    <h2>Add Expense</h2>
 
-    <label for="expense-name">Expense Name:</label>
-    <input type="text" id="expense-name" placeholder="Enter expense name">
-
-    <br><br>
-
-    <label for="amount">Amount:</label>
-    <input type="number" id="amount" placeholder="Enter amount">
-
-    <br><br>
-
-    <label for="category">Category:</label>
-    <input type="text" id="category" placeholder="Enter category">
-</section>
-
-<section id="expenses-list">
-    <h2>Your Expenses</h2>
-    <p>No expenses yet.</p>
-</section>/* Element selector */
-body {
-    font-family: Arial, sans-serif;
-    margin: 30px;
-    background-color: #f4f4f4;
+/* General Page Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-/* Element selector */
-h1 {
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fb;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Header */
+.main-header {
+    background-color: #123c69;
+    color: white;
+    padding: 30px 20px;
     text-align: center;
+}
+
+.heading-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    background-color: white;
+    border-radius: 50%;
+    padding: 5px;
+}
+
+.main-header h1 {
+    font-size: 30px;
+}
+
+.main-header p {
+    font-size: 15px;
+}
+
+/* Main Container */
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+/* Section Styling */
+.add-expense-section,
+.expenses-section,
+.instructions-section,
+.multimedia-section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+    color: #123c69;
+    margin-bottom: 18px;
+}
+
+/* Form Styling */
+#expense-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+input,
+select {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+    width: 100%;
+}
+
+/* Focus Selector */
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #1976d2;
+    box-shadow: 0 0 5px rgba(25, 118, 210, 0.3);
+}
+
+/* Negation Selector */
+input:not([type="submit"]) {
+    background-color: #fafafa;
+}
+
+/* Button */
+#add-expense-btn {
+    background-color: #1976d2;
+    color: white;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#add-expense-btn:hover {
+    background-color: #0d47a1;
+}
+
+/* Expense Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th,
+td {
+    border: 1px solid #ddd;
+    padding: 13px;
+    text-align: left;
+}
+
+/* Table Header */
+thead {
+    background-color: #123c69;
+    color: white;
+}
+
+/* Position Pseudo-class */
+tr:nth-child(even) {
+    background-color: #eaf1f8;
+}
+
+/* Descendant Selector */
+.expenses-section td {
+    font-size: 14px;
+}
+
+/* Table Hover Effect */
+tbody tr:hover {
+    background-color: #d1e5f8;
+    transition: background-color 0.3s;
+}
+
+/* Direct Child Selector */
+.add-expense-section > h2 {
+    border-bottom: 3px solid #1976d2;
+    padding-bottom: 10px;
+}
+
+/* Instructions */
+details {
+    padding: 10px;
+}
+
+summary {
+    color: #123c69;
+    font-weight: bold;
+    cursor: pointer;
     margin-bottom: 10px;
 }
 
-/* Class selector */
-.expense-section {
-    background-color: #ffffff;
-    padding: 20px;
-    margin-top: 20px;
+details p {
+    padding: 5px 15px;
+}
+
+/* Multimedia */
+.video-container {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    margin: 20px auto;
+}
+
+.video-container iframe {
+    width: 100%;
+    max-width: 560px;
+    border: none;
     border-radius: 8px;
 }
 
-/* ID selector */
-#expenses-list {
-    background-color: #e8f5e9;
+/* Footer */
+footer {
+    background-color: #123c69;
+    color: white;
+    text-align: center;
     padding: 20px;
-    margin-top: 20px;
-    border-radius: 8px;
+    margin-top: 30px;
 }
 
-/* Element selector */
-input {
-    padding: 8px;
-    margin-top: 5px;
+/* Mobile Responsive Design */
+@media (max-width: 600px) {
+    .container {
+        width: 95%;
+    }
+
+    .heading-content {
+        flex-direction: column;
+    }
+
+    #expense-form {
+        grid-template-columns: 1fr;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 550px;
+    }
 }
