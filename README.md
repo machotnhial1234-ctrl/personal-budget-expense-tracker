@@ -1,49 +1,68 @@
 
-# SpendWise Dashboard Shell
+# SpendWise - Budget and Expense Tracker
 
 ## Project Description
-SpendWise is a personal finance dashboard designed to help users view and organize their monthly financial information.
 
-This project demonstrates modern CSS layout techniques using CSS Grid and Flexbox.
+SpendWise is a personal budgeting application designed to help users manage their monthly budgets and expenses.
+
+The application uses HTML, CSS and JavaScript to provide a dashboard and perform basic budget calculations.
+
+## JavaScript Concepts Implemented
+
+- Variables
+- Data types
+- User input using prompt()
+- Number conversion using Number()
+- Arithmetic operations
+- Conditional statements
+- Reusable functions
+- Console output
+
+## How Variables Are Used
+
+The application uses variables such as:
+
+- budget: Stores the monthly budget.
+- expenses: Stores total expenses.
+- remainingBalance: Stores the money remaining after expenses.
+- appName: Stores the application name.
+- isActive: Demonstrates a Boolean data type.
+
+## How User Input Is Collected
+
+The JavaScript prompt() function collects the user's monthly budget and total expenses.
+
+The Number() function converts the entered values into numbers for calculations.
+
+## How Calculations Are Performed
+
+The application calculates the remaining balance using:
+
+Remaining Balance = Budget - Expenses
+
+It also calculates the percentage of the budget spent.
+
+## Functions
+
+The application includes two reusable functions:
+
+1. calculateBalance() - Calculates the remaining balance.
+2. calculateSpendingPercentage() - Calculates the percentage of the budget spent.
+
+## How to Run the Application
+
+1. Open index.html in a web browser.
+2. Enter your monthly budget when prompted.
+3. Enter your total expenses.
+4. Open the browser Developer Tools.
+5. Select the Console tab to view the results.
 
 ## Technologies Used
+
 - HTML5
 - CSS3
-- CSS Grid
-- Flexbox
-- Google Fonts (Poppins and Roboto)
-- CSS Custom Properties
-- CSS Media Queries
-
-## Dashboard Features
-1. Sidebar navigation menu.
-2. Dashboard header with welcome message and profile.
-3. Six financial category cards:
-   - Food
-   - Transport
-   - Rent
-   - Entertainment
-   - Savings
-   - Utilities
-4. Monthly budget summary.
-5. Responsive layout for mobile devices.
-6. Card hover and keyboard-focus animations.
-7. Automatic dark theme using prefers-color-scheme.
-
-## CSS Layout Techniques
-- CSS Grid controls the overall dashboard and category card layout.
-- Flexbox arranges sidebar navigation, header content and card information.
-- CSS variables provide a consistent colour theme.
-- Media queries adapt the dashboard to smaller screens.
-- Transform and box-shadow create subtle card animations.
-
-## Project Files
-- index.html: Contains the dashboard structure and static financial information.
-- style.css: Controls the dashboard layout, colours, typography, responsive design and animations.
-- README.md: Explains the project and its features.
-
-## Note
-All financial amounts are sample figures for demonstration. The dashboard is a visual layout and does not yet include interactive financial calculations.
+- JavaScript
 
 ## Developer
+
 Machot Nhial Daniel
