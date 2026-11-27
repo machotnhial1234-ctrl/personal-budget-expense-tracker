@@ -470,3 +470,183 @@ footer {
         --shadow: 0 4px 15px rgba(0, 0, 0, 0.18);
     }
 }
+
+/* ==================================
+   INTERACTIVE SPENDWISE TRACKER
+================================== */
+
+.interactive-tracker {
+    margin-top: 35px;
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.interactive-tracker h2,
+.interactive-tracker h3 {
+    color: var(--text);
+    margin-bottom: 10px;
+}
+
+.interactive-tracker p {
+    color: var(--text-secondary);
+}
+
+.tracker-budget {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.tracker-budget label {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.tracker-budget input,
+.expense-form input,
+.expense-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--text);
+    font: inherit;
+}
+
+.tracker-budget input {
+    flex: 1;
+    min-width: 150px;
+}
+
+.tracker-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.tracker-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.tracker-stat span {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.tracker-stat strong {
+    color: var(--brand-dark);
+    font-size: 18px;
+}
+
+.expense-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 600px;
+    margin: 25px 0;
+}
+
+.expense-form label {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.tracker-budget button,
+.expense-form button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: var(--brand);
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 200ms ease, transform 200ms ease;
+}
+
+.tracker-budget button:hover,
+.expense-form button:hover {
+    background: var(--brand-dark);
+    transform: translateY(-2px);
+}
+
+.tracker-budget button:focus-visible,
+.expense-form button:focus-visible,
+.expense-form input:focus-visible,
+.expense-form select:focus-visible,
+.tracker-budget input:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.budget-message {
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 8px;
+    background: var(--background);
+    font-weight: 600;
+}
+
+.expense-records ul {
+    list-style: none;
+    padding: 0;
+}
+
+.expense-records li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    margin: 10px 0;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+}
+
+.expense-records li button {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 6px;
+    background: #B83232;
+    color: white;
+    cursor: pointer;
+}
+
+.expense-records li button:hover {
+    background: #922626;
+}
+
+@media (max-width: 767px) {
+    .interactive-tracker {
+        padding: 16px;
+    }
+
+    .tracker-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .tracker-budget {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .expense-records li {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

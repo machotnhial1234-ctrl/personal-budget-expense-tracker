@@ -1,67 +1,92 @@
 
-# SpendWise - Budget and Expense Tracker
+# SpendWise - Interactive Budget Tracker
 
 ## Project Description
 
-SpendWise is a personal budgeting application designed to help users manage their monthly budgets and expenses.
+SpendWise is a personal budgeting and expense tracking application.
 
-The application uses HTML, CSS and JavaScript to provide a dashboard and perform basic budget calculations.
+It allows users to set a monthly budget, add expenses, view expense records, calculate spending totals and monitor their remaining balance.
+
+## Improvements Made This Week
+
+- Added an interactive expense form.
+- Added the ability to update the monthly budget.
+- Added dynamic expense records.
+- Added the ability to delete expenses.
+- Added automatic budget calculations.
+- Added spending feedback and budget warnings.
 
 ## JavaScript Concepts Implemented
 
-- Variables
-- Data types
-- User input using prompt()
-- Number conversion using Number()
-- Arithmetic operations
-- Conditional statements
-- Reusable functions
-- Console output
+### 1. Conditional Statements
 
-## How Variables Are Used
+The application uses if, else if and else statements to check whether the user is within budget, has used the full budget or has exceeded the budget.
 
-The application uses variables such as:
+### 2. Arrays
 
-- budget: Stores the monthly budget.
-- expenses: Stores total expenses.
-- remainingBalance: Stores the money remaining after expenses.
-- appName: Stores the application name.
-- isActive: Demonstrates a Boolean data type.
+An array called expenses stores multiple expense records.
 
-## How User Input Is Collected
+Each expense contains a description, category and amount.
 
-The JavaScript prompt() function collects the user's monthly budget and total expenses.
+### 3. Loops
 
-The Number() function converts the entered values into numbers for calculations.
+A for loop processes expense records and calculates the total amount spent.
 
-## How Calculations Are Performed
+Another loop displays the expense records on the webpage.
 
-The application calculates the remaining balance using:
+### 4. DOM Manipulation
 
-Remaining Balance = Budget - Expenses
+JavaScript uses document.getElementById() to select webpage elements.
 
-It also calculates the percentage of the budget spent.
+It updates the dashboard using textContent and innerHTML, and creates expense records using createElement().
 
-## Functions
+### 5. Event Listeners
 
-The application includes two reusable functions:
+The application uses addEventListener() to respond to user actions.
 
-1. calculateBalance() - Calculates the remaining balance.
-2. calculateSpendingPercentage() - Calculates the percentage of the budget spent.
+Examples include:
+- Adding an expense through form submission.
+- Updating the monthly budget.
+- Deleting an expense.
+
+### 6. Functions
+
+Reusable functions organize the application logic:
+
+- formatMoney() formats amounts in Kenyan Shillings.
+- calculateTotalExpenses() calculates total spending.
+- calculateBalance() calculates the remaining budget.
+- displayExpenseRecords() displays expenses.
+- updateDashboard() refreshes dashboard information.
+
+## Challenges and Solutions
+
+One challenge was updating the dashboard whenever an expense was added or deleted.
+
+This was resolved by creating an updateDashboard() function that recalculates the totals and refreshes the expense records.
+
+Another challenge was ensuring that user input was valid. Conditional statements were used to validate descriptions, categories, amounts and budgets.
 
 ## How to Run the Application
 
 1. Open index.html in a web browser.
-2. Enter your monthly budget when prompted.
-3. Enter your total expenses.
-4. Open the browser Developer Tools.
-5. Select the Console tab to view the results.
+2. Enter or update your monthly budget.
+3. Enter an expense description.
+4. Select an expense category.
+5. Enter the expense amount.
+6. Click Add Expense.
+7. View your updated balance and expense records.
+8. Use Delete to remove an expense.
 
 ## Technologies Used
 
 - HTML5
 - CSS3
 - JavaScript
+- DOM Manipulation
+- Arrays and Loops
+- Conditional Statements
+- Event Listeners
 
 ## Developer
 

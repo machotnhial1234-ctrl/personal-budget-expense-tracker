@@ -1,76 +1,188 @@
 
-// =====================================
-// SPENDWISE - JAVASCRIPT FOUNDATION
-// =====================================
+// ==========================================
+// SPENDWISE - INTERACTIVE BUDGET TRACKER
+// ==========================================
 
-// 1. VARIABLES: Store budgeting information
+// 1. VARIABLES
 
-let budget = 0;
-let expenses = 0;
-let remainingBalance = 0;
+let monthlyBudget = 50000;
 
-// 2. DATA TYPES
-let appName = "SpendWise"; // String
-let isActive = true;       // Boolean
+// 2. ARRAY: Store multiple expense records
 
-// 3. COLLECT USER INPUT
+let expenses = [];
 
-console.log("Welcome to " + appName);
+// 3. SELECT HTML ELEMENTS USING THE DOM
 
-let budgetInput = prompt("Enter your monthly budget in KSh:");
+const budgetInput = document.getElementById("monthlyBudget");
+const updateBudgetBtn = document.getElementById("updateBudgetBtn");
 
-let expensesInput = prompt("Enter your total expenses in KSh:");
+const expenseForm = document.getElementById("expenseForm");
+const descriptionInput = document.getElementById("expenseDescription");
+const categoryInput = document.getElementById("expenseCategory");
+const amountInput = document.getElementById("expenseAmount");
 
-// 4. CONVERT USER INPUT INTO NUMBERS
+const displayBudget = document.getElementById("displayBudget");
+const displayExpenses = document.getElementById("displayExpenses");
+const displayBalance = document.getElementById("displayBalance");
 
-budget = Number(budgetInput);
-expenses = Number(expensesInput);
+const expenseList = document.getElementById("expenseList");
+const budgetMessage = document.getElementById("budgetMessage");
 
-// 5. REUSABLE FUNCTION: Calculate remaining balance
+// 4. FUNCTION: Format money in Kenyan Shillings
 
-function calculateBalance(budget, expenses) {
-    return budget - expenses;
+function formatMoney(amount) {
+    return "KSh " + amount.toLocaleString("en-KE", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
 }
 
-// 6. FUNCTION: Calculate spending percentage
+// 5. FUNCTION: Calculate total expenses using a LOOP
 
-function calculateSpendingPercentage(budget, expenses) {
-    return (expenses / budget) * 100;
-}
+function calculateTotalExpenses() {
+    let total = 0;
 
-// 7. VALIDATE INPUT AND PERFORM CALCULATIONS
-
-if (
-    budgetInput === null ||
-    expensesInput === null ||
-    budgetInput.trim() === "" ||
-    expensesInput.trim() === "" ||
-    !Number.isFinite(budget) ||
-    !Number.isFinite(expenses) ||
-    budget <= 0 ||
-    expenses < 0
-) {
-    console.log("Please enter valid budget and expense amounts.");
-} else {
-
-    remainingBalance = calculateBalance(budget, expenses);
-
-    let spendingPercentage =
-        calculateSpendingPercentage(budget, expenses);
-
-    // 8. DISPLAY RESULTS IN THE BROWSER CONSOLE
-
-    console.log("========== SPENDWISE REPORT ==========");
-    console.log("Monthly Budget: KSh " + budget.toFixed(2));
-    console.log("Total Expenses: KSh " + expenses.toFixed(2));
-    console.log("Remaining Balance: KSh " + remainingBalance.toFixed(2));
-    console.log("Spending Percentage: " + spendingPercentage.toFixed(2) + "%");
-
-    if (remainingBalance < 0) {
-        console.log("Warning: You have exceeded your budget!");
-    } else {
-        console.log("Good job! You are within your budget.");
+    for (let i = 0; i < expenses.length; i++) {
+        total += expenses[i].amount;
     }
 
-    console.log("======================================");
+    return total;
 }
+
+// 6. FUNCTION: Calculate remaining balance
+
+function calculateBalance() {
+    return monthlyBudget - calculateTotalExpenses();
+}
+
+// 7. FUNCTION: Display expense records on the webpage
+
+function displayExpenseRecords() {
+    expenseList.innerHTML = "";
+
+    // Check whether the array is empty
+    if (expenses.length === 0) {
+        expenseList.innerHTML = "<li>No expenses added yet.</li>";
+        return;
+    }
+
+    // LOOP through all expense records
+    for (let i = 0; i < expenses.length; i++) {
+        const expense = expenses[i];
+
+        const listItem = document.createElement("li");
+
+        const expenseDetails = document.createElement("span");
+        expenseDetails.textContent =
+            expense.description + " (" + expense.category + ") - " +
+            formatMoney(expense.amount);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.type = "button";
+
+        // EVENT LISTENER: Delete an expense
+        deleteButton.addEventListener("click", function () {
+            expenses.splice(i, 1);
+            updateDashboard();
+        });
+
+        listItem.appendChild(expenseDetails);
+        listItem.appendChild(deleteButton);
+
+        expenseList.appendChild(listItem);
+    }
+}
+
+// 8. FUNCTION: Update dashboard information
+
+function updateDashboard() {
+    const total = calculateTotalExpenses();
+    const balance = calculateBalance();
+
+    displayBudget.textContent = formatMoney(monthlyBudget);
+    displayExpenses.textContent = formatMoney(total);
+    displayBalance.textContent = formatMoney(balance);
+
+    // CONDITIONAL STATEMENTS: Check spending status
+
+    if (balance < 0) {
+        budgetMessage.textContent =
+            "Warning! You have exceeded your monthly budget by " +
+            formatMoney(Math.abs(balance)) + ".";
+
+    } else if (balance === 0) {
+        budgetMessage.textContent =
+            "You have used your entire monthly budget.";
+
+    } else if (total === 0) {
+        budgetMessage.textContent =
+            "Welcome! Start adding your expenses.";
+
+    } else {
+        budgetMessage.textContent =
+            "Good job! You are within your budget. You have " +
+            formatMoney(balance) + " remaining.";
+    }
+
+    displayExpenseRecords();
+}
+
+// 9. EVENT LISTENER: Add a new expense
+
+expenseForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const description = descriptionInput.value.trim();
+    const category = categoryInput.value;
+    const amount = Number(amountInput.value);
+
+    // Validate user input
+    if (description === "" || category === "") {
+        alert("Please complete all expense fields.");
+        return;
+    }
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+        alert("Please enter a valid expense amount greater than zero.");
+        return;
+    }
+
+    // Store expense as an object inside the array
+    const newExpense = {
+        description: description,
+        category: category,
+        amount: amount
+    };
+
+    expenses.push(newExpense);
+
+    // Update webpage
+    updateDashboard();
+
+    // Clear the form
+    expenseForm.reset();
+});
+
+// 10. EVENT LISTENER: Update monthly budget
+
+updateBudgetBtn.addEventListener("click", function () {
+    const newBudget = Number(budgetInput.value);
+
+    if (!Number.isFinite(newBudget) || newBudget <= 0) {
+        alert("Please enter a valid monthly budget greater than zero.");
+        return;
+    }
+
+    monthlyBudget = newBudget;
+
+    updateDashboard();
+});
+
+// 11. INITIALIZE THE DASHBOARD
+
+budgetInput.value = monthlyBudget;
+
+updateDashboard();
+
+console.log("SpendWise interactive application loaded successfully.");
