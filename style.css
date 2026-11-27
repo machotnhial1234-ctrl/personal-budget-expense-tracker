@@ -1,267 +1,472 @@
 
-/* =====================================
-   PERSONAL BUDGET & EXPENSE TRACKER
-   WEEK 3: VISUAL IDENTITY DESIGN
-===================================== */
+/* =========================================
+   SPENDWISE DASHBOARD
+   CSS GRID + FLEXBOX
+========================================= */
 
-/* 1. GOOGLE FONTS */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap');
-
-/* 2. COLOUR PALETTE */
+/* 1. THEME VARIABLES */
 :root {
-    --primary: #176B50;
-    --primary-dark: #10543E;
-    --primary-light: #E5F3ED;
+    --brand: #176B50;
+    --brand-dark: #10543E;
     --accent: #D9A441;
-    --background: #F4F7F5;
-    --white: #FFFFFF;
+
+    --background: #F3F6F4;
+    --surface: #FFFFFF;
     --text: #26352E;
-    --muted: #68776F;
-    --border: #DCE5DF;
-    --row-alt: #F0F6F2;
+    --text-secondary: #718078;
+    --border: #DFE8E2;
+
+    --shadow: 0 4px 15px rgba(30, 60, 45, 0.06);
 }
 
-/* 3. GENERAL PAGE STYLING */
+/* 2. RESET */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'Roboto', sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
+    background: var(--background);
     color: var(--text);
-    background-color: var(--background);
-    padding: 25px;
+    line-height: 1.6;
 }
 
-/* 4. MAIN PAGE HEADING CARD */
-header {
-    max-width: 1100px;
-    margin: 0 auto 30px;
-    padding: 30px 25px;
-    background: var(--primary);
-    color: var(--white);
-    text-align: center;
-    border: 1px solid var(--primary-dark);
-    border-radius: 16px;
-    box-shadow: 0 5px 15px rgba(20, 70, 50, 0.12);
-}
-
-header h1 {
-    font-family: 'Poppins', sans-serif;
-    font-size: 32px;
-    font-weight: 700;
-    margin-top: 10px;
-    margin-bottom: 5px;
-}
-
-header p {
-    color: #E5F3ED;
-}
-
-header img {
-    max-width: 65px;
-    height: auto;
-}
-
-/* 5. SECTION CARDS */
-section {
-    max-width: 1100px;
-    margin: 0 auto 25px;
-    padding: 25px;
-    background-color: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    box-shadow: 0 4px 12px rgba(30, 60, 45, 0.06);
-}
-
-section h2 {
-    font-family: 'Poppins', sans-serif;
-    font-size: 22px;
-    font-weight: 600;
-    color: var(--primary);
-    margin-bottom: 20px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid var(--primary-light);
-}
-
-/* 6. ADD EXPENSE FORM */
-#expense-form {
+/* 3. OVERALL DASHBOARD GRID */
+.dashboard {
+    min-height: 100vh;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+    grid-template-columns: 245px minmax(0, 1fr);
 }
 
-.form-group {
+/* 4. SIDEBAR */
+.sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 28px 20px;
+
     display: flex;
     flex-direction: column;
-    gap: 7px;
 }
 
-.form-group label {
-    font-weight: 500;
-    color: var(--text);
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 45px;
 }
 
-input,
-select {
-    width: 100%;
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--brand);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 23px;
+    border-radius: 12px;
+}
+
+.brand h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 21px;
+    color: var(--brand);
+}
+
+.menu-heading {
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
     padding: 12px 14px;
-    font-family: 'Roboto', sans-serif;
-    font-size: 15px;
-    color: var(--text);
-    background-color: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+    border-radius: 9px;
+    transition: background-color 200ms, color 200ms;
+}
+
+.nav-link span {
+    font-size: 19px;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link.active {
+    background: #E5F3ED;
+    color: var(--brand);
     outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-input:focus,
-select:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(23, 107, 80, 0.12);
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 35px;
 }
 
-/* 7. BUTTON DESIGN */
-button {
-    padding: 12px 22px;
-    font-family: 'Poppins', sans-serif;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--white);
-    background-color: var(--primary);
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background-color 0.2s, transform 0.2s;
+.sidebar-bottom p:first-child {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
 }
 
-button:hover {
-    background-color: var(--primary-dark);
-    transform: translateY(-2px);
+.sidebar-note {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--text-secondary);
 }
 
-button:active {
-    transform: translateY(0);
+/* 5. MAIN CONTENT */
+.main-content {
+    min-width: 0;
+    padding: 30px;
 }
 
-/* 8. EXPENSE TABLE */
-table {
-    width: 100%;
-    margin-top: 15px;
-    border-collapse: collapse;
+/* 6. HEADER USING FLEXBOX */
+.top-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    background: var(--surface);
+    padding: 25px 30px;
     border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    margin-bottom: 35px;
 }
 
-thead {
-    background-color: var(--primary);
-    color: var(--white);
+.welcome-label {
+    color: var(--brand);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
 }
 
-th {
-    padding: 15px 12px;
+.top-header h1 {
     font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    margin: 5px 0;
+}
+
+.header-description {
+    color: var(--text-secondary);
     font-size: 14px;
-    font-weight: 600;
-    text-align: left;
-    border: 1px solid var(--primary-dark);
 }
 
-td {
-    padding: 13px 12px;
-    border: 1px solid var(--border);
-    text-align: left;
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
-tbody tr:nth-child(even) {
-    background-color: var(--row-alt);
+.profile-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: 700;
 }
 
-tbody tr:nth-child(odd) {
-    background-color: var(--white);
-}
-
-tbody tr:hover {
-    background-color: var(--primary-light);
-    transition: background-color 0.2s;
-}
-
-/* 9. HOW-TO INSTRUCTIONS */
-details {
-    max-width: 1100px;
-    margin: 0 auto 25px;
-    padding: 18px 22px;
-    background-color: var(--primary-light);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-}
-
-summary {
-    font-family: 'Poppins', sans-serif;
-    font-weight: 600;
-    color: var(--primary-dark);
-    cursor: pointer;
-}
-
-details p,
-details ul {
-    margin-top: 12px;
-    padding-left: 20px;
-}
-
-/* 10. VIDEO SECTION */
-iframe {
+.profile strong,
+.profile small {
     display: block;
-    max-width: 100%;
-    margin: 15px auto;
-    border: 0;
-    border-radius: 10px;
 }
 
-/* 11. FOOTER */
+.profile strong {
+    font-size: 14px;
+}
+
+.profile small {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+/* 7. SECTION HEADING */
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.section-heading h2,
+.budget-section h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 21px;
+}
+
+.section-heading p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.period-label {
+    background: var(--surface);
+    color: var(--brand);
+    border: 1px solid var(--border);
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+/* 8. CATEGORY CARDS USING CSS GRID */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* 9. INDIVIDUAL CARDS USING FLEXBOX */
+.category-card {
+    min-width: 0;
+    min-height: 185px;
+    padding: 23px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    transition:
+        transform 200ms ease,
+        box-shadow 200ms ease;
+}
+
+/* 10. HOVER AND KEYBOARD FOCUS MICRO-INTERACTIONS */
+.category-card:hover,
+.category-card:focus-visible {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(30, 60, 45, 0.13);
+}
+
+.category-card:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* 11. CARD CONTENT */
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.category-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--background);
+    border-radius: 12px;
+    font-size: 25px;
+}
+
+.card-status {
+    padding: 5px 10px;
+    color: var(--brand);
+    background: #E5F3ED;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.category-name {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.card-details h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 23px;
+    margin: 3px 0;
+}
+
+.card-description {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+/* 12. CATEGORY ACCENT BORDERS */
+.food-card {
+    border-top: 4px solid #E5A14B;
+}
+
+.transport-card {
+    border-top: 4px solid #4C91C7;
+}
+
+.rent-card {
+    border-top: 4px solid #9B78C5;
+}
+
+.entertainment-card {
+    border-top: 4px solid #D77991;
+}
+
+.savings-card {
+    border-top: 4px solid #2C9B72;
+}
+
+.utilities-card {
+    border-top: 4px solid #D5B54B;
+}
+
+/* 13. BUDGET SUMMARY */
+.budget-section {
+    margin-top: 35px;
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.budget-section h2 {
+    margin-bottom: 20px;
+}
+
+.budget-summary {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.summary-label {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.budget-summary h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 19px;
+    margin-top: 5px;
+}
+
+.budget-summary .balance {
+    color: var(--brand);
+}
+
+.summary-note {
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* 14. FOOTER */
 footer {
-    max-width: 1100px;
-    margin: 25px auto 0;
-    padding: 20px;
-    color: var(--muted);
     text-align: center;
-    border-top: 1px solid var(--border);
+    padding: 25px 10px;
+    margin-top: 20px;
+    color: var(--text-secondary);
+    font-size: 13px;
 }
 
-/* 12. RESPONSIVE DESIGN */
-@media (max-width: 650px) {
-    body {
-        padding: 12px;
-    }
+/* 15. RESPONSIVE DESIGN: BELOW 768PX */
+@media (max-width: 767px) {
 
-    header {
-        padding: 22px 15px;
-    }
-
-    header h1 {
-        font-size: 25px;
-    }
-
-    section {
-        padding: 18px;
-    }
-
-    #expense-form {
+    .dashboard {
         grid-template-columns: 1fr;
     }
 
-    table {
+    .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 18px;
+    }
+
+    .brand {
+        margin-bottom: 18px;
+    }
+
+    .navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 7px;
+    }
+
+    .nav-link {
+        padding: 9px 11px;
         font-size: 13px;
     }
 
-    th,
-    td {
-        padding: 9px 7px;
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main-content {
+        padding: 18px;
+    }
+
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .top-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 22px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .budget-summary {
+        flex-direction: column;
+        gap: 18px;
+    }
+}
+
+/* 16. DARK THEME: OVERRIDE ROOT VARIABLES ONLY */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --brand: #62C49A;
+        --brand-dark: #3AA77A;
+        --accent: #E5BC64;
+
+        --background: #14211B;
+        --surface: #1D3027;
+        --text: #EDF5EF;
+        --text-secondary: #A8B9AE;
+        --border: #354A3E;
+
+        --shadow: 0 4px 15px rgba(0, 0, 0, 0.18);
     }
 }
